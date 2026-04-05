@@ -1,9 +1,15 @@
-import "./OurServices.css";
+import Footer from "../../components/Footer/Footer";
 import Navbar from "../../components/Navbar/Navbar";
+import "./OurServices.css";
+import BodyContainer from "../../components/BodyContainer/BodyContainer";
 
 function OurServices() {
-    return <div><Navbar/>
-    <h1>Our Services</h1></div>;
+    return (
+    <div><Navbar/>
+   <BodyContainer> <h1>Our Services</h1></BodyContainer>
+    <Footer />
+    </div>
+    );
 }
 
 export default OurServices;
