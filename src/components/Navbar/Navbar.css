@@ -22,7 +22,8 @@ display: inline-flex;
 .menu-icon{
     height: 18px;
 }
-/* .active-menu{
-    color: bisque;
+.active-menu{
+position: relative;
+top:2px;
     font-weight: bold;
-} */
+}

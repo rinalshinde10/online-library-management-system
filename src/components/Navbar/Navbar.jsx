@@ -1,21 +1,52 @@
 import "./Navbar.css";
-import { House } from "lucide-react";
-import { FileUser } from "lucide-react";
-import { Phone } from "lucide-react";
-import { FileQuestionMark } from "lucide-react";
+import { House, FileUser, Phone, FileQuestionMark } from "lucide-react";
 
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 
 
-function Navbar() {
+const NavConfig = [
+    {
+        name: "home",
+        icon: <House className="menu-icon"  />,
+        title: "Home",
+        path: "/",
+    },
+     {
+        name: "about",
+        icon: <FileUser className="menu-icon"  />,
+        title: "About",
+        path: "/about",
+    },
+     {
+        name: "contact",
+        icon: <Phone className="menu-icon"  />,
+        title: "Contact",
+        path: "/contact",
+    },
+     {
+        name: "our-services",
+        icon: <FileQuestionMark  className="menu-icon"  />,
+        title: "Our Services",
+        path: "/our-services",
+    },
+]
+
+
+function Navbar({active}) {
     return (
-        <div className="navbar"><span className="heading">Online Library</span>
-            <Link to="/"   className="menu-item">
-                <House className="menu-icon" /> Home</Link>&nbsp; &nbsp;
-            <Link to="/about" className={`menu-item ${active == "about" ? "active-menu" : ""}`}>
-                <FileUser className="menu-icon" />About</Link>&nbsp; &nbsp;
-            <Link to="/contact" className={`menu-item ${active == "contact" ? "active-menu" : ""}`}><Phone className="menu-icon" />Contact</Link>&nbsp; &nbsp;
-            <Link to="/our-services" className={`menu-item ${active == "our-services" ? "active-menu" : ""}`}><FileQuestionMark className="menu-icon" />Our Services</Link>
+        <div className="navbar"><span className="heading">Online library</span>
+            {NavConfig.map( (menuItem) => {
+                return(
+                    <Link to={menuItem.path} className={`menu-item ${active == menuItem.name ? "active-menu" : ""}`}>
+                        {menuItem.icon}
+                        {menuItem.title}
+                    </Link>
+                );
+            })}
+            
+            
+            
+           
         </div>
     )
 }
