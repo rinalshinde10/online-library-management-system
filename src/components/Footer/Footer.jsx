@@ -1,6 +1,10 @@
 import "./Footer.css";
 function Footer() {
-    return <div className="footer">Footer</div>;
+    return <div className="footer">
+        <h3 className="contained">Digital Library</h3>
+
+        <p className="f-text">@2026 Copyright:All Rights Reserved</p>
+    </div>;
 
 }
 

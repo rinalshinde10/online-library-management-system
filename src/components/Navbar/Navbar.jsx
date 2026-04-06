@@ -1,5 +1,5 @@
 import "./Navbar.css";
-import { House, FileUser, Phone, FileQuestionMark } from "lucide-react";
+import { House, FileUser, Phone } from "lucide-react";
 
 import { Link } from "react-router-dom";
 
@@ -23,21 +23,17 @@ const NavConfig = [
         title: "Contact",
         path: "/contact",
     },
-     {
-        name: "our-services",
-        icon: <FileQuestionMark  className="menu-icon"  />,
-        title: "Our Services",
-        path: "/our-services",
-    },
+    
 ]
 
 
 function Navbar({active}) {
     return (
         <div className="navbar"><span className="heading">Online library</span>
-            {NavConfig.map( (menuItem) => {
+            {NavConfig.map( (menuItem, index) => {
                 return(
-                    <Link to={menuItem.path} className={`menu-item ${active == menuItem.name ? "active-menu" : ""}`}>
+                    <Link to={menuItem.path} className={`menu-item ${active == menuItem.name ? "active-menu" : ""}`}
+                    key = {index} >
                         {menuItem.icon}
                         {menuItem.title}
                     </Link>
